@@ -1,0 +1,82 @@
+﻿@model IEnumerable<Prue_Modelos.Producto>
+@{
+    ViewData["Title"] = "ProductoIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>ProductoIndex</h1>
+
+<div class="container p-3" >
+    <div class="row pt-4" >
+        <div class="col-6" >
+            <h2 class="text-primary" > Lista de Producto </h2>
+        </div>
+        <div class="col-6 text-end" >
+            <a asp-controller="Producto" asp-action="Upsert" class="btn btn-primary">
+            crear
+            </a>
+        </div>
+    </div>
+    <br />
+    @if (Model.Count() > 0)
+    {
+        <table class=" table  table-bordered table-striped" style="width: 100%">
+            <thead class="table-dark">
+                <tr>
+                    <th>
+                        Nombre
+                    </th>
+                    <th>
+                        Descripcion
+                    </th>
+                    <th>
+                        Estado
+                    </th>
+                    <th>
+						Categoria
+                    </th>
+                    <th class="text-center">
+                        Accion
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var Item in Model)
+                {
+                    <tr>
+                        <th>@Item.Descripcion </th>
+                        <th>@Item.Costo </th>
+                        <th> @if (Item.Estado ==true)
+                            {
+                               <p class="btn btn-outline-success">Ativo</p> 
+                            }
+							else
+							{
+								<p class="btn btn-outline-danger">Inativo</p>
+							}
+                        </th>
+                        <th>@Item.Categoria.Nombre </th>
+                        <th class="text-center">
+                            <div class="w-auto btn-gruop" role="group">
+                                <a asp-controller="Producto" asp-action="Upsert" asp-route-Id="@Item.Id" class="btn btn-primary mx-2">
+                                    Editar
+                                </a><a asp-controller="Producto" asp-action="ProductoEliminar"  asp-route-Id="@Item.Id" class="btn btn-danger mx-2" >
+                                    Eliminar 
+                                </a>
+                                <a asp-controller="Producto" asp-action="GenerarPDF" asp-route-Id="@Item.Id" class="btn btn-secondary mx-2"  >GenerarPDF</a>
+                            </div>
+                        </th>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    }
+    else
+    {
+        <p>No hay campos para categria</p>
+    }
+
+</div>
+

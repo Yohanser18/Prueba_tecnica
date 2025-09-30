@@ -1,0 +1,78 @@
+﻿@model Prue_Modelos.ViewModels.ProductoVM
+@{
+	var titulo = "Crear Producto";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Upsert</h1>
+
+<form asp-action="Upsert" method="post">
+	@if (Model.producto.Id != 0)
+	{
+		titulo = "Aditar Producto";
+		<input asp-for="producto.Id" hidden/>
+	}
+	<div class="border p-3">
+		<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+		<div class="form-group row">
+			<h2 class="text-info">@titulo</h2>
+		</div>
+
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6">
+					<label asp-for="producto.Descripcion" class="form-label">Descripcion de Producto</label>
+					<input asp-for="producto.Descripcion" class="form-control" />
+					<span asp-validation-for="producto.Descripcion" class="text-danger"></span>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-6">
+					<label asp-for="producto.Costo" class="form-label" >Costo de Producto</label>
+					<input asp-for="producto.Costo" class="form-control" />
+					<span asp-validation-for="producto.Costo" class="text-danger"></span>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-6">
+					<label asp-for="producto.CategoriaId" class="form-label">Categoria </label>
+					<select asp-for="producto.CategoriaId" class="form-select" asp-items="@Model.ListaCategoria">
+						<option disabled selected>-- Seleccione una Categoria --</option>
+				    </select>
+					<span asp-validation-for="producto.CategoriaId" class="text-danger"></span>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-6">
+					<div>
+						<label asp-for="producto.Estado" class="form-label">Estado</label>
+						<input asp-for="producto.Estado" class="form-check-input" type="checkbox" />
+						<span asp-validation-for="producto.Estado" class="text-danger"></span>
+					</div>
+				</div>
+			</div>
+			<br />
+
+			<div class="d-grid gap-2 d-md-block">
+				@if (Model.producto.Id != 0)
+				{
+					<button type="submit" class="btn btn-primary">Actualizar</button>
+				}
+				else
+				{
+					<button type="submit" class="btn btn-primary">Crear</button>
+				}
+				<a asp-controller="Producto" asp-action="ProductoIndex" class="btn btn-success" >
+					regresar
+				</a>
+			</div>
+		</div>
+	</div>
+</form>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,43 @@
+﻿@model Prue_Modelos.Categoria
+@{
+    ViewData["Title"] = "EliminarCategoria";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>EliminarCategoria</h1>
+
+<form asp-action="EliminarCategoria" method="post">
+    <input asp-for="Id" hidden />
+    <div class="border p-3" >
+        <div class="form-group row" >
+            <h2 class="text-danger" > Estas seguro de Eliminar esta categoria </h2>
+        </div>
+
+        <div class="container" >
+            <div class="row" >
+                <div class="col-md-6" >
+                    <label asp-for="Nombre" class="form-label" > Nombre de la Categoria </label>
+                    <input asp-for="Nombre" class="form-control"  disabled />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label asp-for="Descripcion" class="form-label" > Nombre de Categoria </label>
+                    <input  asp-for="Descripcion" class="form-control" disabled />
+                </div>
+            </div>
+            <br />
+            <div class="d-grid gap-2 d-md-block">
+                <button type="submit" class="btn btn-danger" >
+                    Eliminar
+                </button>
+                <a asp-controller="Categoria" asp-action="CotegoriaIndex" class="btn btn-success">
+                    regresar 
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</form>
